@@ -4,6 +4,7 @@ import { isDatabaseClientKind } from '@strapi/database';
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database => {
   const client = env('DATABASE_CLIENT', 'sqlite');
+    console.log('DB CHECK:', client, env('DATABASE_HOST'), env('DATABASE_PORT'));
 
   if (!isDatabaseClientKind(client)) {
     throw new Error(
